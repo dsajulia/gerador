@@ -1,0 +1,278 @@
+/* ============================================
+   Gerador de Pretextos — CSS próprio (sem Bootstrap)
+   Paleta: papel + tinta + carimbo
+   ============================================ */
+
+:root {
+  --papel: #f2ede2;
+  --papel-linha: #e2d9c6;
+  --tinta: #23303d;
+  --tinta-suave: #5b6572;
+  --carimbo: #c1440e;
+  --carimbo-suave: #f4d9cc;
+  --oliva: #79855a;
+  --oliva-suave: #e3e8d6;
+  --branco: #fffdf8;
+  --sombra: 0 2px 10px rgba(35, 48, 61, 0.08);
+  --raio: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--papel);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 27px, var(--papel-linha) 28px);
+  color: var(--tinta);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.cabecalho {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  font-family: 'Special Elite', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--carimbo);
+  margin: 0 0 0.5rem;
+}
+
+.cabecalho h1 {
+  font-family: 'Special Elite', monospace;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin: 0 0 0.75rem;
+  color: var(--tinta);
+}
+
+.subtitulo {
+  color: var(--tinta-suave);
+  max-width: 34rem;
+  margin: 0 auto;
+  font-size: 0.98rem;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: var(--branco);
+  border: 1px solid var(--papel-linha);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Formulário ---------- */
+
+.rotulo {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.campo-texto {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--papel-linha);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--papel);
+  color: var(--tinta);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.campo-texto:focus {
+  outline: none;
+  border-color: var(--carimbo);
+  box-shadow: 0 0 0 3px var(--carimbo-suave);
+}
+
+.botoes-geracao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.7rem 1.3rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primario {
+  background: var(--carimbo);
+  color: var(--branco);
+}
+
+.btn-primario:hover {
+  background: #a83a0c;
+}
+
+.btn-secundario {
+  background: var(--oliva-suave);
+  color: var(--tinta);
+}
+
+.btn-secundario:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.tag-opcional {
+  font-weight: 400;
+  font-size: 0.75rem;
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.erro {
+  color: var(--carimbo);
+  background: var(--carimbo-suave);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- Resultado ---------- */
+
+.resultado-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.carimbo {
+  display: inline-block;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--carimbo);
+  border: 2px solid var(--carimbo);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  transform: rotate(-3deg);
+}
+
+.carimbo.fallback {
+  color: var(--tinta-suave);
+  border-color: var(--tinta-suave);
+}
+
+.tema-atual {
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.frase-gerada {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.6;
+  background: var(--papel);
+  border-left: 4px solid var(--carimbo);
+  padding: 1rem 1.1rem;
+  border-radius: 6px;
+  margin: 0 0 1.5rem;
+}
+
+.elementos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+@media (max-width: 620px) {
+  .elementos {
+    grid-template-columns: 1fr;
+  }
+}
+
+.elemento {
+  background: var(--oliva-suave);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+}
+
+.elemento-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.elemento-rotulo {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--oliva);
+  font-weight: 700;
+}
+
+.btn-reroll {
+  font-family: inherit;
+  font-size: 0.72rem;
+  background: none;
+  border: none;
+  color: var(--tinta-suave);
+  cursor: pointer;
+  padding: 0.15rem 0.3rem;
+  border-radius: 4px;
+}
+
+.btn-reroll:hover {
+  background: rgba(35, 48, 61, 0.08);
+  color: var(--tinta);
+}
+
+.btn-reroll:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.elemento-valor {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--tinta-suave);
+  margin-top: 1rem;
+}

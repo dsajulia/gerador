@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Pretextos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+
+    <header class="cabecalho">
+      <p class="eyebrow">Departamento de Justificativas Improváveis</p>
+      <h1>Gerador de Pretextos</h1>
+      <p class="subtitulo">Digite o que você não fez e receba uma desculpa esfarrapada, oficial e devidamente carimbada.</p>
+    </header>
+
+    <section class="card formulario">
+      <label for="assunto" class="rotulo">Qual assunto?</label>
+      <input type="text" id="assunto" class="campo-texto" placeholder="Ex.: Não fiz o trabalho de casa" maxlength="80">
+
+      <div class="botoes-geracao">
+        <button id="btn-predefinida" class="btn btn-primario" type="button">Gerar pré-definida</button>
+        <button id="btn-ia" class="btn btn-secundario" type="button" disabled title="Trilha avançada não implementada nesta versão">
+          Gerar por IA <span class="tag-opcional">(opcional · não implementado)</span>
+        </button>
+      </div>
+
+      <p class="erro" id="mensagem-erro" hidden></p>
+    </section>
+
+    <section class="card resultado" id="area-resultado" hidden>
+      <div class="resultado-cabecalho">
+        <span class="carimbo" id="badge-modo">predefinido</span>
+        <span class="tema-atual">Gerador: Pretextos</span>
+      </div>
+
+      <p class="frase-gerada" id="texto-frase">—</p>
+
+      <div class="elementos" id="area-elementos">
+        <div class="elemento" data-chave="culpado_inesperado">
+          <div class="elemento-topo">
+            <span class="elemento-rotulo">Culpado inesperado</span>
+            <button class="btn-reroll" data-elemento="culpado_inesperado" title="Trocar culpado">🔀 trocar</button>
+          </div>
+          <p class="elemento-valor" data-valor="culpado_inesperado">—</p>
+        </div>
+
+        <div class="elemento" data-chave="imprevisto_bizarro">
+          <div class="elemento-topo">
+            <span class="elemento-rotulo">Imprevisto bizarro</span>
+            <button class="btn-reroll" data-elemento="imprevisto_bizarro" title="Trocar imprevisto">🔀 trocar</button>
+          </div>
+          <p class="elemento-valor" data-valor="imprevisto_bizarro">—</p>
+        </div>
+
+        <div class="elemento" data-chave="consequencia">
+          <div class="elemento-topo">
+            <span class="elemento-rotulo">Consequência</span>
+            <button class="btn-reroll" data-elemento="consequencia" title="Trocar consequência">🔀 trocar</button>
+          </div>
+          <p class="elemento-valor" data-valor="consequencia">—</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="rodape">
+      <p>Trabalho Prático · Tópicos Emergentes · Bootstrap, API e LLM (trilha essencial, sem Bootstrap)</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
